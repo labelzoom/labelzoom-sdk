@@ -95,7 +95,10 @@ jobs:
             exit 1
           fi
           sed -i "0,/^version = .*/s//version = \"${version}\"/" Cargo.toml
-          cargo update --workspace --offline
+          # Online, not --offline: this runner has no cargo cache, so offline resolution
+          # finds no crates at all. --workspace rewrites only this crate's own lockfile entry;
+          # every dependency stays at its locked version.
+          cargo update --workspace
           grep -n '^version' Cargo.toml | head -n1
         working-directory: ./rust
 
