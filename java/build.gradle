@@ -8,7 +8,8 @@ plugins {
 }
 
 group = 'com.labelzoom'
-version = project.findProperty('sdkVersion') ?: '2.0.1'
+// The release workflow sets sdkVersion from the java/vX.Y.Z tag; local builds get the placeholder.
+version = project.findProperty('sdkVersion') ?: '0.0.0-dev'
 description = 'Official Java SDK for the LabelZoom API. Converts barcode labels between ZPL, EPL, IPL, TSPL, DPL, SBPL, CPCL, PDF, images and LabelZoom XML/JSON, reads ESC/Label, Fingerprint, EZPL, TPCL, NiceLabel, BarTender and DYMO files, and prints them with Cloud Print.'
 
 java {
@@ -156,7 +157,7 @@ publishing {
     }
 }
 
-// Used by the release workflow to assert a tag matches the version it claims to release.
+// Used by the release workflow to name the version in the Maven Central reminder issue.
 tasks.register('printVersion') {
     doLast { println project.version }
 }

@@ -70,11 +70,16 @@ final class LabelZoomClient
     public const API_KEY_ENVIRONMENT_VARIABLE = 'LABELZOOM_API_KEY';
 
     /**
-     * The SDK version, reported in `User-Agent`.
+     * The SDK version as of 2.0.1, when it stopped being maintained by hand.
      *
-     * Single-sourced here: the release workflow refuses to publish a tag that disagrees with it.
+     * @deprecated The release tag is now the only source of the version, and `User-Agent`
+     *     reports the version Composer installed. This constant is frozen and will be removed
+     *     in 3.0.
      */
     public const VERSION = '2.0.1';
+
+    /** Composer's name for this package, as `Composer\InstalledVersions` knows it. */
+    private const PACKAGE_NAME = 'labelzoom/sdk';
 
     private const REQUEST_ID_HEADER = 'X-LZ-Request-Id';
 
@@ -157,7 +162,7 @@ final class LabelZoomClient
         $this->useJitter = $useJitter;
         $this->sleeper = $sleeper ?? new RealSleeper();
 
-        $agent = 'labelzoom-php-sdk/' . self::VERSION . ' (php ' . PHP_VERSION . ')';
+        $agent = 'labelzoom-php-sdk/' . self::sdkVersion() . ' (php ' . PHP_VERSION . ')';
         if ($userAgentSuffix !== null && trim($userAgentSuffix) !== '') {
             $agent .= ' ' . trim($userAgentSuffix);
         }
@@ -529,6 +534,36 @@ final class LabelZoomClient
         $value = $response->getHeaderLine($name);
 
         return $value === '' ? null : $value;
+    }
+
+    /**
+     * The installed version of this package, read from Composer at run time, so it always
+     * matches the tag that was released. `dev` when Composer can't say: a source checkout,
+     * a `dev-` branch, or a package loaded without Composer 2's runtime API.
+     */
+    public static function sdkVersion(): string
+    {
+        if (!class_exists(\Composer\InstalledVersions::class)
+            || !\Composer\InstalledVersions::isInstalled(self::PACKAGE_NAME)) {
+            return 'dev';
+        }
+
+        return self::normalizeVersion(\Composer\InstalledVersions::getPrettyVersion(self::PACKAGE_NAME));
+    }
+
+    /**
+     * `v2.0.3` becomes `2.0.3`; a branch, an empty or a missing version becomes `dev`.
+     *
+     * @internal Public for its tests only.
+     */
+    public static function normalizeVersion(?string $pretty): string
+    {
+        $version = ltrim((string) $pretty, 'v');
+        if (preg_match('/^\d+\.\d+\.\d+/', $version) !== 1) {
+            return 'dev';
+        }
+
+        return $version;
     }
 
     /**

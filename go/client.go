@@ -66,7 +66,7 @@ func New(options ...Option) (*Client, error) {
 
 	credential, hasCredential := resolveCredential(cfg)
 
-	userAgent := fmt.Sprintf("labelzoom-go-sdk/%s (%s)", Version, runtime.Version())
+	userAgent := fmt.Sprintf("labelzoom-go-sdk/%s (%s)", sdkVersion(), runtime.Version())
 	if suffix := strings.TrimSpace(cfg.userAgentSuffix); suffix != "" {
 		userAgent += " " + suffix
 	}

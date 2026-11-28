@@ -69,30 +69,24 @@ jobs:
           tools: composer:v2
 
       # Packagist derives the version from the git tag, and composer.json carries no `version`
-      # field on purpose. That leaves LabelZoomClient::VERSION — which goes out in every
-      # User-Agent — as the one thing that can disagree with the tag, so it is checked here
-      # rather than discovered later in a support log.
-      - name: Resolve and check the version
+      # field on purpose. The client reads the installed version back from Composer at run
+      # time for its User-Agent, so nothing in the source has to agree with the tag. The
+      # value resolved here only names the mirror tag; a dry run uses a placeholder.
+      - name: Resolve the version
         id: version
         env:
           TAG_NAME: ${{ github.event.release.tag_name }}
         run: |
           set -euo pipefail
-          declared="$(php -r '
-            require "php/src/LabelZoomClient.php";
-            echo LabelZoom\Sdk\LabelZoomClient::VERSION;
-          ')"
-          echo "LabelZoomClient::VERSION = ${declared}"
-
+          version="0.0.0-dev"
           if [ "${GITHUB_EVENT_NAME}" = "release" ]; then
-            tagged="${TAG_NAME#php/v}"
-            if [ "${tagged}" != "${declared}" ]; then
-              echo "::error::tag ${TAG_NAME} declares ${tagged}, but LabelZoomClient::VERSION is ${declared}"
-              exit 1
-            fi
+            version="${TAG_NAME#php/v}"
           fi
-
-          echo "version=${declared}" >> "$GITHUB_OUTPUT"
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::Tag ${TAG_NAME} is not php/vX.Y.Z"
+            exit 1
+          fi
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
 
       - name: Install dependencies
         run: composer update --no-interaction --no-progress --prefer-dist
