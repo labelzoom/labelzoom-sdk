@@ -1,7 +1,8 @@
 # frozen_string_literal: true
 
 module LabelZoom
-  # The gem version. It appears in the User-Agent of every request, so the release
-  # workflow asserts that it matches the `ruby/vX.Y.Z` tag being published.
-  VERSION = "2.0.1"
+  # The gem version. It appears in the User-Agent of every request. The release workflow
+  # rewrites it from the `ruby/vX.Y.Z` tag before it builds the gem, so this placeholder only
+  # ever ships in a local or development build.
+  VERSION = "0.0.0.dev"
 end

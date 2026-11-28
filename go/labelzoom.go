@@ -33,8 +33,11 @@
 // the shared fixtures in conformance/, which this package's test suite executes in full.
 package labelzoom
 
-// Version is the SDK version. It appears in the User-Agent of every request, so the
-// release workflow asserts that it matches the `go/vX.Y.Z` tag being published.
+// Version is the SDK version as of 2.0.2, when it stopped being maintained by hand.
+//
+// Deprecated: the release tag is now the only source of the version, and the User-Agent
+// reports the module version recorded in the build instead. This constant is frozen and will
+// be removed in 3.0.
 const Version = "2.0.2"
 
 // DefaultBaseURL is the production API host.

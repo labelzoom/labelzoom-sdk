@@ -86,9 +86,10 @@ jobs:
         run: bundle exec rspec
         working-directory: ./ruby
 
-      # A tag must agree with the version it claims to release, or `ruby/v1.0.1` quietly
-      # publishes whatever version.rb happens to say.
-      - name: Verify tag matches the gem version
+      # The version comes from the tag alone; version.rb carries a placeholder. Set before the
+      # gem is built, so the gemspec and the User-Agent both see it. A dry run
+      # (workflow_dispatch) builds the placeholder.
+      - name: Set version from tag
         if: github.event_name == 'release'
         env:
           # Passed as an env var rather than interpolated into the script: a tag name is
@@ -96,13 +97,13 @@ jobs:
           RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: |
           set -euo pipefail
-          tag_version="${RELEASE_TAG#ruby/v}"
-          gem_version="$(ruby -Ilib -e 'require "labelzoom/version"; print LabelZoom::VERSION')"
-          echo "tag=$tag_version version.rb=$gem_version"
-          if [ "$tag_version" != "$gem_version" ]; then
-            echo "::error::Tag ${RELEASE_TAG} does not match LabelZoom::VERSION ${gem_version}"
+          version="${RELEASE_TAG#ruby/v}"
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+([-.][0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::Tag ${RELEASE_TAG} is not ruby/vX.Y.Z"
             exit 1
           fi
+          sed -i "s/^  VERSION = .*/  VERSION = \"${version}\"/" lib/labelzoom/version.rb
+          grep -n 'VERSION =' lib/labelzoom/version.rb
         working-directory: ./ruby
 
       # An empty gem installs happily and breaks every consumer's require, so check the

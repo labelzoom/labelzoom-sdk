@@ -76,6 +76,29 @@ jobs:
       # every consumer then trusts. zizmor flags this as cache poisoning; the finding is
       # correct.
 
+      # The version comes from the tag alone; Cargo.toml carries a 0.0.0-dev placeholder.
+      # Set before the first --locked build, and the lockfile's own entry is refreshed to
+      # match, so every later step (and CARGO_PKG_VERSION in the User-Agent) sees it. The
+      # edit leaves the tree dirty, hence `cargo publish --allow-dirty` below. A dry run
+      # (workflow_dispatch) keeps the placeholder.
+      - name: Set version from tag
+        if: github.event_name == 'release'
+        env:
+          # Passed as an env var rather than interpolated into the script: a tag name is
+          # attacker-influenced text, and inlining it into `run:` is template injection.
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          version="${RELEASE_TAG#rust/v}"
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::Tag ${RELEASE_TAG} is not rust/vX.Y.Z"
+            exit 1
+          fi
+          sed -i "0,/^version = .*/s//version = \"${version}\"/" Cargo.toml
+          cargo update --workspace --offline
+          grep -n '^version' Cargo.toml | head -n1
+        working-directory: ./rust
+
       - name: Check formatting
         run: cargo fmt --check
         working-directory: ./rust
@@ -99,30 +122,10 @@ jobs:
         run: cargo test --doc --locked --all-features
         working-directory: ./rust
 
-      # A tag must agree with the version it claims to release, or `rust/v1.0.1` quietly
-      # publishes whatever Cargo.toml happens to say -- immutably.
-      - name: Verify tag matches the crate version
-        if: github.event_name == 'release'
-        env:
-          # Passed as an env var rather than interpolated into the script: a tag name is
-          # attacker-influenced text, and inlining it into `run:` is template injection.
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
-        run: |
-          set -euo pipefail
-          tag_version="${RELEASE_TAG#rust/v}"
-          crate_version="$(cargo metadata --no-deps --format-version 1 \
-            | python3 -c 'import json,sys; print(json.load(sys.stdin)["packages"][0]["version"])')"
-          echo "tag=$tag_version Cargo.toml=$crate_version"
-          if [ "$tag_version" != "$crate_version" ]; then
-            echo "::error::Tag ${RELEASE_TAG} does not match the crate version ${crate_version}"
-            exit 1
-          fi
-        working-directory: ./rust
-
       - name: Verify the package contents
         run: |
           set -euo pipefail
-          cargo package --locked --list > /tmp/package.txt
+          cargo package --locked --allow-dirty --list > /tmp/package.txt
           cat /tmp/package.txt
           for required in src/lib.rs src/client.rs LICENSE README.md; do
             grep -qx "$required" /tmp/package.txt \
@@ -177,7 +180,7 @@ jobs:
         if: ${{ !inputs.dry-run && steps.published.outputs.exists == 'false' }}
         env:
           CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
-        run: cargo publish --locked
+        run: cargo publish --locked --allow-dirty
         working-directory: ./rust
 
       - name: Dry run summary

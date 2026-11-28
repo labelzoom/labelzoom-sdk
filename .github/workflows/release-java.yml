@@ -78,23 +78,23 @@ jobs:
         with:
           cache-disabled: true
 
-      # A tag must agree with the version it claims to release.
-      - name: Verify tag matches project version
-        if: github.event_name == 'release'
+      # The version comes from the tag alone; build.gradle falls back to a 0.0.0-dev
+      # placeholder. Exported as ORG_GRADLE_PROJECT_sdkVersion so every later Gradle call,
+      # including printVersion in the Central reminder, sees the same value.
+      - name: Resolve version
         env:
           # Passed as an env var rather than interpolated into the script: a tag name is
           # attacker-influenced text, and inlining it into `run:` is template injection.
           RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: |
           set -euo pipefail
-          tag_version="${RELEASE_TAG#java/v}"
-          project_version="$(./gradlew --no-daemon -q printVersion)"
-          echo "tag=${tag_version} project=${project_version}"
-          if [ "$tag_version" != "$project_version" ]; then
-            echo "::error::Tag ${RELEASE_TAG} does not match project version ${project_version}"
+          version="${RELEASE_TAG#java/v}"
+          [ -n "$RELEASE_TAG" ] || version="0.0.0-dev"
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::Tag ${RELEASE_TAG} is not java/vX.Y.Z"
             exit 1
           fi
-        working-directory: ./java
+          echo "ORG_GRADLE_PROJECT_sdkVersion=$version" >> "$GITHUB_ENV"
 
       # The release gate is the same offline conformance suite the PR builds run.
       - name: Build, test and bundle

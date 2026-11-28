@@ -68,24 +68,9 @@ jobs:
         run: go test ./... -count=1
         working-directory: ./go
 
-      # A tag must agree with the version it claims to release, or `go/v1.0.1` quietly
-      # ships a module whose User-Agent still says 1.0.0.
-      - name: Verify tag matches the SDK version
-        if: github.event_name == 'release'
-        env:
-          # Passed as an env var rather than interpolated into the script: a tag name is
-          # attacker-influenced text, and inlining it into `run:` is template injection.
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
-        run: |
-          set -euo pipefail
-          tag_version="${RELEASE_TAG#go/v}"
-          sdk_version="$(grep -oP 'const Version = "\K[^"]+' labelzoom.go)"
-          echo "tag=$tag_version labelzoom.go=$sdk_version"
-          if [ "$tag_version" != "$sdk_version" ]; then
-            echo "::error::Tag ${RELEASE_TAG} does not match Version ${sdk_version} in go/labelzoom.go"
-            exit 1
-          fi
-        working-directory: ./go
+      # No version check against the source: the tag is the only version. A consumer's build
+      # records the go/vX.Y.Z it resolved, and the client reads it from there for the
+      # User-Agent (version.go). The frozen, deprecated labelzoom.Version is not consulted.
 
       # A consumer's very first `go get` is what populates the proxy, and if the module is
       # malformed they are the ones who find out. Do it here instead, from a clean module
