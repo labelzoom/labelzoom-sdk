@@ -213,11 +213,11 @@ echo $quota->getJobsToday()->getRemaining();
 **Sources:** `zpl` `epl` `ipl` `tspl` `dpl` `sbpl` `esclabel` `fingerprint` `ezpl` `cpcl` `tpcl`
 `nlbl` `lbl` `btw` `dymo` `xml` `json` `pdf` `png` `bmp` `gif` `jpg` `jpeg` `url`
 
-**Targets:** `zpl` `epl` `ipl` `tspl` `dpl` `sbpl` `cpcl` `xml` `json` `pdf` `png` `bmp` `gif`
-`jpeg`
+**Targets:** `zpl` `epl` `ipl` `tspl` `dpl` `sbpl` `cpcl` `ezpl` `tpcl` `xml` `json` `pdf` `png`
+`bmp` `gif` `jpeg`
 
-- ESC/Label, Fingerprint, EZPL, TPCL, NiceLabel (`nlbl`, `lbl`), BarTender (`btw`), and DYMO are
-  source-only. Send NiceLabel and BarTender files as bytes.
+- ESC/Label, Fingerprint, NiceLabel (`nlbl`, `lbl`), BarTender (`btw`), and DYMO are source-only.
+  Send NiceLabel and BarTender files as bytes.
 - `jpg` and `url` are source-only: `jpg` normalizes to `jpeg`, and `url` is a fetch instruction
   rather than a format.
 - `SourceFormat` and `TargetFormat` are separate enums, so there is no `TargetFormat::Url`. Naming
@@ -229,10 +229,11 @@ echo $quota->getJobsToday()->getRemaining();
   //                                  ^^^^^^^^^^^^^^^^^^^ Access to undefined constant
   ```
 
-- EPL, IPL, TSPL, DPL, SBPL, and CPCL output is `text/plain` with every label concatenated. EPL
-  (`GW`), TSPL (`BITMAP`), IPL (bitmap columns framed in `STX` and `ETX`), and SBPL (inline graphics)
-  can carry raw binary, so read `getBytes()` rather than `getText()` whenever a label might carry
-  graphics. CPCL writes graphics as hex, so its output is plain text.
+- EPL, IPL, TSPL, DPL, SBPL, CPCL, EZPL, and TPCL output is `text/plain` with every label
+  concatenated. EPL (`GW`), TSPL (`BITMAP`), IPL (bitmap columns framed in `STX` and `ETX`), SBPL
+  (inline graphics), and EZPL (`Q` graphics) can carry raw binary, so read `getBytes()` rather than
+  `getText()` whenever a label might carry graphics. CPCL and TPCL write graphics as hex, so their
+  output is plain text.
 - ZPL, the other printer-language targets, and PDF contain every label; PDF has one page per label.
   XML, JSON, and the image targets return the first label only. JSON output needs a paid plan.
 

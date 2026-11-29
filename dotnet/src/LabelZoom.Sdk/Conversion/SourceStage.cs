@@ -118,6 +118,18 @@ namespace LabelZoom.Sdk.Conversion
         /// </summary>
         public TargetBuilder ToCpcl() => new TargetBuilder(Draft, TargetFormat.Cpcl);
 
+        /// <summary>
+        /// Converts to GoDEX EZPL. All labels are concatenated. As with <see cref="ToEpl"/>, prefer
+        /// <see cref="ConversionResult.Bytes"/>: a <c>Q</c> graphic is raw binary.
+        /// </summary>
+        public TargetBuilder ToEzpl() => new TargetBuilder(Draft, TargetFormat.Ezpl);
+
+        /// <summary>
+        /// Converts to Toshiba TEC TPCL. All labels are concatenated. Graphics are written as hex,
+        /// so the output is plain text.
+        /// </summary>
+        public TargetBuilder ToTpcl() => new TargetBuilder(Draft, TargetFormat.Tpcl);
+
         /// <summary>Converts to LabelZoom XML. Returns the first label only.</summary>
         public TargetBuilder ToXml() => new TargetBuilder(Draft, TargetFormat.Xml);
 

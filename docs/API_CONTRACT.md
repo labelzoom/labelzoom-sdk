@@ -95,14 +95,14 @@ the stages is byte-for-byte the request 1.x built through one flat builder.
 ```
 SourceFormat  (24)  ZPL EPL IPL TSPL DPL SBPL ESCLABEL FINGERPRINT EZPL CPCL TPCL
                     NLBL LBL BTW DYMO XML JSON PDF PNG BMP GIF JPEG JPG URL
-TargetFormat  (14)  ZPL EPL IPL TSPL DPL SBPL CPCL XML JSON PDF PNG BMP GIF JPEG
+TargetFormat  (16)  ZPL EPL IPL TSPL DPL SBPL CPCL EZPL TPCL XML JSON PDF PNG BMP GIF JPEG
 ```
 
 `SourceFormat` and `TargetFormat` are **distinct types**, and the sets are not the same. `JPG` and
 `URL` are source-only: `JPG` is an input spelling that normalizes to `JPEG` on the wire (**A2**),
 and `URL` is a fetch instruction rather than a format — there is no `TargetFormat.URL` to name.
-The formats the API reads but doesn't write are source-only too: ESC/Label, Fingerprint, EZPL,
-TPCL, NiceLabel (`NLBL`, `LBL`), BarTender (`BTW`) and DYMO.
+The formats the API reads but doesn't write are source-only too: ESC/Label, Fingerprint,
+NiceLabel (`NLBL`, `LBL`), BarTender (`BTW`) and DYMO.
 Enforce that at compile time wherever the language allows (C#, TypeScript, Java, PHP 8.1, Go,
 Rust);
 `Literal[...]` + mypy in Python and a runtime `ArgumentError` in Ruby are acceptable substitutes.
@@ -115,8 +115,9 @@ Do not contort a language to get compile-time enforcement it does not natively o
 >
 > `IPL` (Intermec) and `SBPL` (SATO) arrived later still, as sources *and* targets from the start —
 > IPL on 2026-09-02, SBPL on 2026-09-04. Contract 2.1.0 added nine more sources and the `CPCL`
-> target, all of which the API already accepted. This set has now grown three times. Treat it as
-> open: model the
+> target, all of which the API already accepted. Contract 2.3.0 added the `EZPL` and `TPCL`
+> targets, which the API began writing on 2026-11-26. This set has now grown four times. Treat it
+> as open: model the
 > formats so that adding one is additive, which is what `#[non_exhaustive]` buys in Rust and what a
 > derived token map buys everywhere else.
 
@@ -614,7 +615,7 @@ not special-case either shape (`response/error-429-problem-json`, `response/erro
 | Target | Media type | Multi-label behavior |
 |---|---|---|
 | `ZPL` | `text/plain` | all labels concatenated |
-| `EPL` `IPL` `TSPL` `DPL` `SBPL` `CPCL` | `text/plain` | all labels concatenated |
+| `EPL` `IPL` `TSPL` `DPL` `SBPL` `CPCL` `EZPL` `TPCL` | `text/plain` | all labels concatenated |
 | `PDF` | `application/pdf` | all labels, one per page |
 | `XML` | `application/xml` | **first label only**, or the one `labelIndex` selects |
 | `JSON` | `application/json` | **first label only**, or the one `labelIndex` selects; paid |
@@ -622,10 +623,12 @@ not special-case either shape (`response/error-429-problem-json`, `response/erro
 
 **Printer-language output can carry raw binary inline** — EPL's `GW` and TSPL's `BITMAP` commands
 embed a 1-bpp payload directly in the command stream, IPL frames its commands in `STX`/`ETX` and
-carries downloaded graphics as packed bitmap columns, and SBPL frames every command with `ESC` and
-embeds graphics inline. CPCL is the exception: it writes graphics as hex, so its output is plain
-text. `bytes` is authoritative for these targets; `text` decodes with the response
-charset and is only safe when you know the label has no graphics. This is the same hazard **D1**
+carries downloaded graphics as packed bitmap columns, SBPL frames every command with `ESC` and
+embeds graphics inline, and EZPL's `Q` graphics are raw binary. CPCL and TPCL are the exceptions:
+they write graphics as hex, so their output is plain text. (TPCL frames a command whose data holds
+`|` or `}` with `ESC` and `NUL`, which still decode intact.) `bytes` is authoritative for these
+targets; `text` decodes with the response charset and is only safe when you know the label has no
+graphics. This is the same hazard **D1**
 already calls out for image targets, reaching a `text/plain` one.
 
 ---

@@ -57,7 +57,8 @@ SourceFormat = Literal[
 #:
 #: Printer-language output can carry raw binary -- EPL ``GW``, TSPL ``BITMAP``, IPL's
 #: ``STX``/``ETX`` framing and packed bitmap columns, SBPL's inline graphics between ``ESC``
-#: commands; read ``result.content`` rather than ``result.text`` for those targets.
+#: commands, EZPL's ``Q`` graphics; read ``result.content`` rather than ``result.text`` for
+#: those targets. CPCL and TPCL write graphics as hex, so their output is text.
 TargetFormat = Literal[
     "zpl",
     "epl",
@@ -66,6 +67,8 @@ TargetFormat = Literal[
     "dpl",
     "sbpl",
     "cpcl",
+    "ezpl",
+    "tpcl",
     "xml",
     "json",
     "pdf",

@@ -27,8 +27,12 @@ module LabelZoom
     # The printer languages round-trip: +:epl+, +:tspl+ and +:dpl+ became targets in
     # contract 1.1.0, when the printer-language writers shipped, and +:ipl+ and +:sbpl+
     # joined them in 1.2.0 with the Intermec and SATO adapters. +:cpcl+ joined in 2.1.0; it
-    # writes graphics as hex, so its output is plain text.
-    TARGET_FORMATS = %i[zpl epl ipl tspl dpl sbpl cpcl xml json pdf png bmp gif jpeg].freeze
+    # writes graphics as hex, so its output is plain text. +:ezpl+ and +:tpcl+ joined in 2.3.0.
+    # EZPL's +Q+ graphics are raw binary, so read {ConversionResult#bytes}; TPCL writes graphics
+    # as hex, so its output is plain text.
+    TARGET_FORMATS = %i[
+      zpl epl ipl tspl dpl sbpl cpcl ezpl tpcl xml json pdf png bmp gif jpeg
+    ].freeze
 
     # The sources print takes (contract P2): every source but +:url+, because print does not
     # fetch. LabelZoom converts each one to the printer's language, design files included.

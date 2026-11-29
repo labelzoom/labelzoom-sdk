@@ -51,6 +51,18 @@ public enum TargetFormat {
      */
     CPCL("cpcl"),
 
+    /**
+     * GoDEX EZPL. All labels are concatenated. {@code Q} graphics are raw binary, so prefer
+     * {@link ConversionResult#bytes()}.
+     */
+    EZPL("ezpl"),
+
+    /**
+     * Toshiba TEC TPCL. All labels are concatenated. Graphics are written as hex, so the output is
+     * plain text.
+     */
+    TPCL("tpcl"),
+
     /** LabelZoom XML. First label only. */
     XML("xml"),
 

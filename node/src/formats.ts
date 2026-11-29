@@ -53,8 +53,9 @@ export type SourceFormat =
  * error rather than a runtime 404.
  *
  * Printer-language output can carry raw binary — EPL `GW`, TSPL `BITMAP`, IPL's `STX`/`ETX`
- * framing and packed bitmap columns, SBPL's inline graphics between `ESC` commands. Read
- * `result.bytes` rather than `result.text` for those targets.
+ * framing and packed bitmap columns, SBPL's inline graphics between `ESC` commands, EZPL's `Q`
+ * graphics. Read `result.bytes` rather than `result.text` for those targets. CPCL and TPCL write
+ * graphics as hex, so their output is text.
  */
 export type TargetFormat =
   | 'zpl'
@@ -64,6 +65,8 @@ export type TargetFormat =
   | 'dpl'
   | 'sbpl'
   | 'cpcl'
+  | 'ezpl'
+  | 'tpcl'
   | 'xml'
   | 'json'
   | 'pdf'
@@ -79,7 +82,7 @@ export const SOURCE_FORMATS: readonly SourceFormat[] = [
 ];
 
 export const TARGET_FORMATS: readonly TargetFormat[] = [
-  'zpl', 'epl', 'ipl', 'tspl', 'dpl', 'sbpl', 'cpcl',
+  'zpl', 'epl', 'ipl', 'tspl', 'dpl', 'sbpl', 'cpcl', 'ezpl', 'tpcl',
   'xml', 'json', 'pdf', 'png', 'bmp', 'gif', 'jpeg',
 ];
 

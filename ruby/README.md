@@ -87,8 +87,8 @@ or the one `label_index:` selects), and no multi-page, JSON-target, or image-to-
 
 Write PDF and image output with `save` or `File.binwrite`, never with `File.write`. Printer-language
 output is `text/plain`, but EPL's `GW`, TSPL's `BITMAP`, IPL graphics, and SBPL graphics embed raw
-binary, so read `bytes` rather than `text` whenever a label might carry graphics. CPCL writes
-graphics as hex, so its output is plain text.
+binary, and so do EZPL's `Q` graphics, so read `bytes` rather than `text` whenever a label might
+carry graphics. CPCL and TPCL write graphics as hex, so their output is plain text.
 
 ## Print a label
 
@@ -189,10 +189,10 @@ reach it.
 | Role | Formats |
 | --- | --- |
 | Sources | `:zpl` `:epl` `:ipl` `:tspl` `:dpl` `:sbpl` `:esclabel` `:fingerprint` `:ezpl` `:cpcl` `:tpcl` `:nlbl` `:lbl` `:btw` `:dymo` `:xml` `:json` `:pdf` `:png` `:bmp` `:gif` `:jpeg` `:jpg` `:url` |
-| Targets | `:zpl` `:epl` `:ipl` `:tspl` `:dpl` `:sbpl` `:cpcl` `:xml` `:json` `:pdf` `:png` `:bmp` `:gif` `:jpeg` |
+| Targets | `:zpl` `:epl` `:ipl` `:tspl` `:dpl` `:sbpl` `:cpcl` `:ezpl` `:tpcl` `:xml` `:json` `:pdf` `:png` `:bmp` `:gif` `:jpeg` |
 | Print sources | Every source except `:url` |
 
-The printer languages ESC/Label, Fingerprint, EZPL, and TPCL, and the design-file formats NiceLabel
+The printer languages ESC/Label and Fingerprint, and the design-file formats NiceLabel
 (`:nlbl`, `:lbl`), BarTender (`:btw`), and DYMO (`:dymo`), are source-only. Send NiceLabel and
 BarTender files as bytes, read with `File.binread`.
 

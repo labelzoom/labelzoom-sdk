@@ -51,6 +51,10 @@ client.convert("esclabel", "zpl", body, source_dpi=600)
 client.convert("btw", "pdf", body)
 client.convert("zpl", "cpcl", body)
 
+# The 2.3.0 contract added the ezpl and tpcl targets.
+client.convert("zpl", "ezpl", body)
+client.convert("tpcl", "tpcl", body)
+
 # Print takes every source format except 'url' (contract rule P2): print doesn't fetch, so a
 # URL is a type error here, not just a local validation error at run time.
 client.print("url", "printer-1", "https://example.com/label.zpl")  # type: ignore[arg-type]

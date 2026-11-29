@@ -3,8 +3,8 @@
 # LabelZoom Python SDK
 
 The official Python client for the [LabelZoom API](https://api.labelzoom.com). It converts barcode
-labels between ZPL, EPL, IPL, TSPL, DPL, SBPL, CPCL, PDF, LabelZoom XML and JSON, and raster images,
-reads ESC/Label, Fingerprint, EZPL, TPCL, NiceLabel, BarTender, and DYMO files, and prints to
+labels between ZPL, EPL, IPL, TSPL, DPL, SBPL, CPCL, EZPL, TPCL, PDF, LabelZoom XML and JSON, and
+raster images, reads ESC/Label, Fingerprint, NiceLabel, BarTender, and DYMO files, and prints to
 Cloud Print printers.
 
 ## What the SDK handles
@@ -185,22 +185,22 @@ SourceFormat = Literal["zpl", "epl", "ipl", "tspl", "dpl", "sbpl",
                        "jpeg", "jpg", "url"]
 
 TargetFormat = Literal["zpl", "epl", "ipl", "tspl", "dpl", "sbpl", "cpcl",
-                       "xml", "json", "pdf", "png", "bmp", "gif",
+                       "ezpl", "tpcl", "xml", "json", "pdf", "png", "bmp", "gif",
                        "jpeg"]
 ```
 
 `SOURCE_FORMATS`, `TARGET_FORMATS`, and `PRINT_SOURCES` hold the same values as tuples.
 
-- ESC/Label, Fingerprint, EZPL, TPCL, NiceLabel (`nlbl`, `lbl`), BarTender (`btw`), and DYMO are
-  source-only. Send NiceLabel and BarTender files as bytes, never as a decoded string.
+- ESC/Label, Fingerprint, NiceLabel (`nlbl`, `lbl`), BarTender (`btw`), and DYMO are source-only.
+  Send NiceLabel and BarTender files as bytes, never as a decoded string.
 - `jpg` and `url` are source-only. `jpg` is sent as `jpeg`. `url` sends a URL as the body, and the
   server fetches it and converts what it finds. Validate the URL first if it comes from untrusted
   input.
-- EPL, IPL, TSPL, DPL, SBPL, and CPCL are targets as well as sources, so
+- EPL, IPL, TSPL, DPL, SBPL, CPCL, EZPL, and TPCL are targets as well as sources, so
   `client.convert("pdf", "epl", body)` is a conversion. Their output is `text/plain` with every
   label concatenated. EPL (`GW`), TSPL (`BITMAP`), IPL (bitmap columns framed by `STX` and `ETX`),
-  and SBPL (inline graphics) can carry raw binary, so read `result.content` rather than
-  `result.text`. CPCL writes graphics as hex, so its output is plain text.
+  SBPL (inline graphics), and EZPL (`Q` graphics) can carry raw binary, so read `result.content`
+  rather than `result.text`. CPCL and TPCL write graphics as hex, so their output is plain text.
 
 A target that isn't a `TargetFormat` is a mypy error, and the SDK also raises
 `LabelZoomValidationError` before it sends anything:

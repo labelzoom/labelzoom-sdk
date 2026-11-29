@@ -137,6 +137,8 @@ class StageShapeTest {
             assertInstanceOf(SourceBuilder.class, client.convert().fromBtw(new byte[] {1}));
             assertInstanceOf(SourceBuilder.class, client.convert().fromDymo("<DieCutLabel/>"));
             assertInstanceOf(TargetBuilder.class, client.convert().fromZpl("^XA^XZ").toCpcl());
+            assertInstanceOf(TargetBuilder.class, client.convert().fromZpl("^XA^XZ").toEzpl());
+            assertInstanceOf(TargetBuilder.class, client.convert().fromZpl("^XA^XZ").toTpcl());
         }
     }
 
