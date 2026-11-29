@@ -17,6 +17,7 @@ node conformance/lint.mjs      # validate the fixtures themselves (no dependenci
 | `cases/retry/` | a scripted response sequence → attempt count and recorded sleeps |
 | `cases/validation/` | a bad call → a local validation error, with no HTTP request sent |
 | `cases/typecheck/` | a snippet that must not compile (statically typed languages only) |
+| `cases/print/` | a print call → its request, result, error, retries or validation |
 | `skips/<lang>.json` | declared skips; each one requires a reason |
 
 `spec.json` is the source of truth for which cases exist. Every runner asserts it executed all of

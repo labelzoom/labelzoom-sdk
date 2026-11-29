@@ -42,8 +42,8 @@ The module lives in the `go/` directory of a multi-language repository, so its p
 ### Set an API key
 
 An API key is optional. Without one, the client uses the free tier: watermarked output, one label
-per request (the first, or the one `LabelIndex` selects), and no multi-page, JSON-target, or
-image-to-image conversion.
+per request (the first, or the one `LabelIndex` selects), and no multi-page, JSON-target, dialect,
+or image-or-PDF-to-image-or-PDF conversion, such as PDF to PNG.
 
 | Call | Credential |
 | --- | --- |
@@ -258,7 +258,7 @@ Targets:
 
 | Field | What it does | Formats |
 | --- | --- | --- |
-| `SourceDPI` | The density the source was made for, which sets how its dots or pixels map to inches. Server default 203. A value below 1 returns a `*ValidationError`. | Printer-language and image sources. A PDF, NiceLabel, BarTender, XML, or JSON source returns `400`. |
+| `SourceDPI` | The density the source was made for, which sets how its dots or pixels map to inches. Server default 203, except ESC/Label (the resolution the job declares, else 600) and CPCL (the header's). A value below 1 returns a `*ValidationError`. | Printer-language and image sources. A PDF, NiceLabel, BarTender, XML, or JSON source returns `400`. |
 | `Label` (`LabelSize`) | The media size, in inches. Set `Width`, `Height`, or both. An axis you leave nil comes from the size the code declares, else from the content. Omit `Label` to detect both. | Every source |
 | `LabelIndex` | The 0-based index of the one label to convert. Omit it to convert every label. For an image or PDF to a printer language, it counts the labels after `Split`, page by page. Out of range returns `404`. | Every source |
 | `Data` | The variable-field values, one record per output label. A single `DataRecord` is sent as one record. An element that isn't an object returns a `*ValidationError`. | Every source |
