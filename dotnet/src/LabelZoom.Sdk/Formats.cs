@@ -162,9 +162,21 @@ namespace LabelZoom.Sdk
 
         /// <summary>
         /// Zebra CPCL, for Zebra's mobile printers. All labels are concatenated. Graphics are
-        /// embedded inline, so prefer <see cref="ConversionResult.Bytes"/>.
+        /// written as hex, so the output is plain text.
         /// </summary>
         Cpcl = 13,
+
+        /// <summary>
+        /// GoDEX EZPL. All labels are concatenated. <c>Q</c> graphics are raw binary, so prefer
+        /// <see cref="ConversionResult.Bytes"/>.
+        /// </summary>
+        Ezpl = 14,
+
+        /// <summary>
+        /// Toshiba TEC TPCL. All labels are concatenated. Graphics are written as hex, so the
+        /// output is plain text.
+        /// </summary>
+        Tpcl = 15,
 
         /// <summary>LabelZoom XML. First label only.</summary>
         Xml = 4,
@@ -318,6 +330,8 @@ namespace LabelZoom.Sdk
                 [TargetFormat.Dpl] = "dpl",
                 [TargetFormat.Sbpl] = "sbpl",
                 [TargetFormat.Cpcl] = "cpcl",
+                [TargetFormat.Ezpl] = "ezpl",
+                [TargetFormat.Tpcl] = "tpcl",
                 [TargetFormat.Xml] = "xml",
                 [TargetFormat.Json] = "json",
                 [TargetFormat.Pdf] = "pdf",

@@ -87,8 +87,8 @@ application and reuse it.
 
 | Member | What it holds |
 |---|---|
-| `Bytes` | The response body. Use it for PDF, image, EPL, IPL, TSPL, DPL, and SBPL output. |
-| `Text` | The body decoded with the response charset, or UTF-8. Use it for ZPL, CPCL, XML, and JSON. |
+| `Bytes` | The response body. Use it for PDF, image, EPL, IPL, TSPL, DPL, SBPL, and EZPL output. |
+| `Text` | The body decoded with the response charset, or UTF-8. Use it for ZPL, CPCL, TPCL, XML, and JSON. |
 | `Save(path)` | Writes `Bytes` to a file, replacing an existing one. |
 | `ContentType`, `StatusCode`, `RequestId` | The response's media type, HTTP status, and `X-LZ-Request-Id`. |
 
@@ -218,15 +218,16 @@ Console.WriteLine(quota.JobsToday.Remaining);
 Sources: `Zpl` `Epl` `Ipl` `Tspl` `Dpl` `Sbpl` `EscLabel` `Fingerprint` `Ezpl` `Cpcl` `Tpcl` `Nlbl`
 `Lbl` `Btw` `Dymo` `Xml` `Json` `Pdf` `Png` `Bmp` `Gif` `Jpeg` `Jpg` (an alias for `Jpeg`) `Url`
 
-Targets: `Zpl` `Epl` `Ipl` `Tspl` `Dpl` `Sbpl` `Cpcl` `Xml` `Json` `Pdf` `Png` `Bmp` `Gif` `Jpeg`
+Targets: `Zpl` `Epl` `Ipl` `Tspl` `Dpl` `Sbpl` `Cpcl` `Ezpl` `Tpcl` `Xml` `Json` `Pdf` `Png` `Bmp` `Gif` `Jpeg`
 
 | Format | Notes |
 |---|---|
-| ESC/Label, Fingerprint, EZPL, TPCL | Source only. |
+| ESC/Label, Fingerprint | Source only. |
 | NiceLabel (`Nlbl` for `.nlbl`, `Lbl` for `.lbl`), BarTender (`Btw` for `.btw` and `.btc`), DYMO | Source only. Send NiceLabel and BarTender files as bytes or a stream, never as a decoded string. |
 | ESC/Label | A dialect of ZPL, so `FromEscLabel` offers the ZPL source options. The job declares its own resolution with `^S(CLR,R` or `^MU`, and `WithDpi` overrides it. A job with `~DY` carries raw PNG bytes, so pass it as bytes. |
 | CPCL | Source and target. The job's header declares its resolution, and `WithDpi` overrides it. Output concatenates every label and writes graphics as hex, so it is plain text. |
-| EPL, IPL, TSPL, DPL, SBPL | Source and target. Output is `text/plain` with every label concatenated, but it can carry raw binary (EPL's `GW`, TSPL's `BITMAP`, IPL's `STX`/`ETX`-framed bitmap columns, SBPL's inline graphics). Read `result.Bytes`, not `result.Text`, whenever a label might carry graphics. |
+| TPCL | Source and target. Output concatenates every label and writes graphics as hex, so it is plain text. |
+| EPL, IPL, TSPL, DPL, SBPL, EZPL | Source and target. Output is `text/plain` with every label concatenated, but it can carry raw binary (EPL's `GW`, TSPL's `BITMAP`, IPL's `STX`/`ETX`-framed bitmap columns, SBPL's inline graphics, EZPL's `Q` graphics). Read `result.Bytes`, not `result.Text`, whenever a label might carry graphics. |
 | ZPL | Output concatenates every label. |
 | PDF | Output has one page per label. |
 | XML, PNG, BMP, GIF, JPEG | Output holds the first label only. |

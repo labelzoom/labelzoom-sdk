@@ -150,6 +150,22 @@ public abstract class SourceStage<S extends SourceStage<S>> {
         return new TargetBuilder(draft, TargetFormat.CPCL);
     }
 
+    /**
+     * Converts to GoDEX EZPL. All labels are concatenated into one document. {@code Q} graphics are
+     * raw binary, so prefer {@link ConversionResult#bytes()}.
+     */
+    public TargetBuilder toEzpl() {
+        return new TargetBuilder(draft, TargetFormat.EZPL);
+    }
+
+    /**
+     * Converts to Toshiba TEC TPCL. All labels are concatenated into one document. Graphics are
+     * written as hex, so the output is plain text.
+     */
+    public TargetBuilder toTpcl() {
+        return new TargetBuilder(draft, TargetFormat.TPCL);
+    }
+
     /** Converts to LabelZoom XML. Returns the first label only. */
     public TargetBuilder toXml() {
         return new TargetBuilder(draft, TargetFormat.XML);

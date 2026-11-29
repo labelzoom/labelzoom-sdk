@@ -159,6 +159,8 @@ final class StageShapeTest extends TestCase
         self::assertInstanceOf(SourceBuilder::class, $convert->fromBtw("\x01"));
         self::assertInstanceOf(SourceBuilder::class, $convert->fromDymo('<DieCutLabel/>'));
         self::assertInstanceOf(TargetBuilder::class, $convert->fromZpl('^XA^XZ')->toCpcl());
+        self::assertInstanceOf(TargetBuilder::class, $convert->fromZpl('^XA^XZ')->toEzpl());
+        self::assertInstanceOf(TargetBuilder::class, $convert->fromZpl('^XA^XZ')->toTpcl());
     }
 
     public function testTypedChainSendsTheSameParamsAsTheWire(): void

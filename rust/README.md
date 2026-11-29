@@ -191,10 +191,10 @@ For the endpoints and limits behind these calls, see the
 Sources: `Zpl` `Epl` `Ipl` `Tspl` `Dpl` `Sbpl` `EscLabel` `Fingerprint` `Ezpl` `Cpcl` `Tpcl`
 `Nlbl` `Lbl` `Btw` `Dymo` `Xml` `Json` `Pdf` `Png` `Bmp` `Gif` `Jpeg` `Jpg` `Url`
 
-Targets: `Zpl` `Epl` `Ipl` `Tspl` `Dpl` `Sbpl` `Cpcl` `Xml` `Json` `Pdf` `Png` `Bmp` `Gif` `Jpeg`
+Targets: `Zpl` `Epl` `Ipl` `Tspl` `Dpl` `Sbpl` `Cpcl` `Ezpl` `Tpcl` `Xml` `Json` `Pdf` `Png` `Bmp` `Gif` `Jpeg`
 
-- ESC/Label, Fingerprint, EZPL, TPCL, and the design-file formats (NiceLabel, BarTender, and DYMO)
-  are sources only. Send NiceLabel and BarTender files as bytes.
+- ESC/Label, Fingerprint, and the design-file formats (NiceLabel, BarTender, and DYMO) are sources
+  only. Send NiceLabel and BarTender files as bytes.
 - `SourceFormat` and `TargetFormat` are separate enums. `SourceFormat::Jpg` is an input spelling
   that is sent as `jpeg`, and `SourceFormat::Url` tells the server to fetch the URL in the body. So
   neither has a `TargetFormat` counterpart, and `TargetFormat::Url` doesn't compile.
@@ -208,7 +208,7 @@ Targets: `Zpl` `Epl` `Ipl` `Tspl` `Dpl` `Sbpl` `Cpcl` `Xml` `Json` `Pdf` `Png` `
 The printer languages are targets as well as sources, so `Pdf` to `Epl` and `Zpl` to `Tspl` are
 real conversions. Their output is `text/plain`, but every printer language can inline raw binary,
 such as EPL's `GW` and TSPL's `BITMAP`. Read `result.bytes` rather than `result.text()` whenever a
-label might carry graphics. CPCL writes graphics as hex, so its output is plain text.
+label might carry graphics. CPCL and TPCL write graphics as hex, so their output is plain text.
 
 `result.text()` decodes with the response's charset, which isn't always UTF-8. `result.save(path)`
 writes the bytes.

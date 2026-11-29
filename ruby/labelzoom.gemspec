@@ -9,8 +9,8 @@ Gem::Specification.new do |spec|
   spec.email = ["support@labelzoom.com"]
 
   spec.summary = "Official Ruby client for the LabelZoom label conversion API."
-  spec.description = "Converts barcode labels between ZPL, EPL, IPL, TSPL, DPL, SBPL, CPCL, PDF, " \
-                     "images, and LabelZoom XML/JSON; reads ESC/Label, Fingerprint, EZPL, TPCL, " \
+  spec.description = "Converts barcode labels between ZPL, EPL, IPL, TSPL, DPL, SBPL, CPCL, EZPL, " \
+                     "TPCL, PDF, images, and LabelZoom XML/JSON; reads ESC/Label, Fingerprint, " \
                      "NiceLabel, BarTender, and DYMO files; and prints them with Cloud Print."
   spec.homepage = "https://www.labelzoom.com"
   spec.license = "MIT"

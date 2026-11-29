@@ -64,6 +64,8 @@ public sealed class FormatValueTests
         { TargetFormat.Ipl, 11 },
         { TargetFormat.Sbpl, 12 },
         { TargetFormat.Cpcl, 13 },
+        { TargetFormat.Ezpl, 14 },
+        { TargetFormat.Tpcl, 15 },
     };
 
     [Theory]

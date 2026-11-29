@@ -182,6 +182,10 @@ export abstract class SourceStage {
   toSbpl(): TargetBuilder { return new TargetBuilder(this.draft, 'sbpl'); }
   /** CPCL writes graphics as hex, so `result.text` is safe. */
   toCpcl(): TargetBuilder { return new TargetBuilder(this.draft, 'cpcl'); }
+  /** EZPL output can inline raw binary (`Q`); prefer `result.bytes` over `result.text`. */
+  toEzpl(): TargetBuilder { return new TargetBuilder(this.draft, 'ezpl'); }
+  /** TPCL writes graphics as hex, so `result.text` is safe. */
+  toTpcl(): TargetBuilder { return new TargetBuilder(this.draft, 'tpcl'); }
   toXml(): TargetBuilder { return new TargetBuilder(this.draft, 'xml'); }
   toJson(): TargetBuilder { return new TargetBuilder(this.draft, 'json'); }
   toPdf(): PdfTargetBuilder { return new PdfTargetBuilder(this.draft); }
@@ -378,7 +382,7 @@ export abstract class TargetStage {
   }
 }
 
-/** The target stage for EPL, IPL, TSPL, DPL, SBPL, CPCL, LabelZoom XML and JSON. */
+/** The target stage for EPL, IPL, TSPL, DPL, SBPL, CPCL, EZPL, TPCL, LabelZoom XML and JSON. */
 export class TargetBuilder extends TargetStage {
   /** @internal */
   constructor(draft: Draft, target: TargetFormat) { super(draft, target); }

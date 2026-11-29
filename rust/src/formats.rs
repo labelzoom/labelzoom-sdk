@@ -72,13 +72,13 @@ pub enum SourceFormat {
 /// There is no `TargetFormat::Url`: a URL is a fetch instruction, not an output format.
 /// There is no `Jpg` either -- that spelling is source-side only.
 ///
-/// Most printer languages round-trip: `Epl`, `Ipl`, `Tspl`, `Dpl`, `Sbpl` and `Cpcl` are
-/// targets as well as sources.
+/// Most printer languages round-trip: `Epl`, `Ipl`, `Tspl`, `Dpl`, `Sbpl`, `Cpcl`, `Ezpl` and
+/// `Tpcl` are targets as well as sources.
 ///
-/// Marked `#[non_exhaustive]` on purpose. This set has already grown three times -- three
+/// Marked `#[non_exhaustive]` on purpose. This set has already grown four times -- three
 /// printer languages became targets when the printer-language writers shipped, then `Ipl` and
-/// `Sbpl` arrived with their adapters, then `Cpcl` -- and without it every such addition is a breaking change
-/// for any downstream `match`.
+/// `Sbpl` arrived with their adapters, then `Cpcl`, then `Ezpl` and `Tpcl` -- and without it
+/// every such addition is a breaking change for any downstream `match`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 #[non_exhaustive]
 pub enum TargetFormat {
@@ -102,6 +102,11 @@ pub enum TargetFormat {
     Sbpl,
     /// Zebra CPCL. Graphics are written as hex, so the output is plain text.
     Cpcl,
+    /// `GoDEX` EZPL. Its `Q` graphics are raw binary; prefer
+    /// [`ConversionResult::bytes`](crate::ConversionResult::bytes) over `text()`.
+    Ezpl,
+    /// Toshiba TEC TPCL. Graphics are written as hex, so the output is plain text.
+    Tpcl,
     /// The LabelZoom label model, as XML.
     Xml,
     /// The LabelZoom label model, as JSON.
@@ -244,6 +249,8 @@ impl TargetFormat {
         Self::Dpl,
         Self::Sbpl,
         Self::Cpcl,
+        Self::Ezpl,
+        Self::Tpcl,
         Self::Xml,
         Self::Json,
         Self::Pdf,
@@ -263,6 +270,8 @@ impl TargetFormat {
             Self::Dpl => "dpl",
             Self::Sbpl => "sbpl",
             Self::Cpcl => "cpcl",
+            Self::Ezpl => "ezpl",
+            Self::Tpcl => "tpcl",
             Self::Xml => "xml",
             Self::Json => "json",
             Self::Pdf => "pdf",

@@ -3,9 +3,9 @@
 # LabelZoom Java SDK
 
 The official Java client for the [LabelZoom API](https://api.labelzoom.com). Use it to convert
-barcode labels between ZPL, EPL, IPL, TSPL, DPL, SBPL, CPCL, PDF, LabelZoom XML and JSON, and raster
-images, to read ESC/Label, Fingerprint, EZPL, TPCL, NiceLabel, BarTender, and DYMO files, and to print
-labels on LabelZoom Cloud Print printers.
+barcode labels between ZPL, EPL, IPL, TSPL, DPL, SBPL, CPCL, EZPL, TPCL, PDF, LabelZoom XML and
+JSON, and raster images, to read ESC/Label, Fingerprint, NiceLabel, BarTender, and DYMO files, and to
+print labels on LabelZoom Cloud Print printers.
 
 ## What the SDK handles
 
@@ -225,14 +225,14 @@ For the endpoints and limits, see the
 
 **Sources:** `ZPL` `EPL` `IPL` `TSPL` `DPL` `SBPL` `ESCLABEL` `FINGERPRINT` `EZPL` `CPCL` `TPCL` `NLBL` `LBL` `BTW` `DYMO` `XML` `JSON` `PDF` `PNG` `BMP` `GIF` `JPEG` `JPG` `URL`
 
-**Targets:** `ZPL` `EPL` `IPL` `TSPL` `DPL` `SBPL` `CPCL` `XML` `JSON` `PDF` `PNG` `BMP` `GIF` `JPEG`
+**Targets:** `ZPL` `EPL` `IPL` `TSPL` `DPL` `SBPL` `CPCL` `EZPL` `TPCL` `XML` `JSON` `PDF` `PNG` `BMP` `GIF` `JPEG`
 
-- ESC/Label, Fingerprint, EZPL, TPCL, NiceLabel (`NLBL`, `LBL`), BarTender (`BTW`), and DYMO are
-  source-only. Send NiceLabel and BarTender files as bytes.
-- EPL, IPL, TSPL, DPL, SBPL, and CPCL are targets as well as sources, so `fromPdf(bytes).toEpl()` is
-  a conversion. Their output is `text/plain` with every label concatenated. CPCL writes graphics as
-  hex, so its output is plain text; read the others with `result.bytes()` whenever a label might
-  carry graphics.
+- ESC/Label, Fingerprint, NiceLabel (`NLBL`, `LBL`), BarTender (`BTW`), and DYMO are source-only.
+  Send NiceLabel and BarTender files as bytes.
+- EPL, IPL, TSPL, DPL, SBPL, CPCL, EZPL, and TPCL are targets as well as sources, so
+  `fromPdf(bytes).toEpl()` is a conversion. Their output is `text/plain` with every label
+  concatenated. CPCL and TPCL write graphics as hex, so their output is plain text; read the others
+  with `result.bytes()` whenever a label might carry graphics.
 - `SourceFormat` and `TargetFormat` are separate enums. `JPG` and `URL` are source-only: `JPG`
   normalizes to `JPEG`, and `URL` is a fetch instruction rather than a format. So `toUrl()` doesn't
   exist, and `to(SourceFormat.PDF)` doesn't compile.

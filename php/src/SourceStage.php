@@ -144,6 +144,24 @@ abstract class SourceStage
         return new TargetBuilder($this->draft, TargetFormat::Cpcl);
     }
 
+    /**
+     * Converts to GoDEX EZPL. All labels are concatenated into one document. `Q` graphics are raw
+     * binary, so prefer `getBytes()`.
+     */
+    public function toEzpl(): TargetBuilder
+    {
+        return new TargetBuilder($this->draft, TargetFormat::Ezpl);
+    }
+
+    /**
+     * Converts to Toshiba TEC TPCL. All labels are concatenated into one document. Graphics are
+     * written as hex, so the output is plain text.
+     */
+    public function toTpcl(): TargetBuilder
+    {
+        return new TargetBuilder($this->draft, TargetFormat::Tpcl);
+    }
+
     /** Converts to LabelZoom XML. Returns the first label only. */
     public function toXml(): TargetBuilder
     {

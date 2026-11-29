@@ -51,6 +51,17 @@ enum TargetFormat: string
      */
     case Cpcl = 'cpcl';
 
+    /**
+     * GoDEX EZPL. All labels are concatenated. `Q` graphics are raw binary, so prefer `getBytes()`.
+     */
+    case Ezpl = 'ezpl';
+
+    /**
+     * Toshiba TEC TPCL. All labels are concatenated. Graphics are written as hex, so the output is
+     * plain text.
+     */
+    case Tpcl = 'tpcl';
+
     /** LabelZoom XML. First label only. */
     case Xml = 'xml';
 

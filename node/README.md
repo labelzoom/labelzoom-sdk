@@ -3,9 +3,9 @@
 # LabelZoom Node.js / TypeScript SDK
 
 The official Node.js client for the [LabelZoom API](https://api.labelzoom.com). Use it to convert
-barcode labels between ZPL, EPL, IPL, TSPL, DPL, SBPL, CPCL, PDF, LabelZoom XML and JSON, and raster
-images, to read ESC/Label, Fingerprint, EZPL, TPCL, NiceLabel, BarTender, and DYMO files, and to
-print labels through LabelZoom Cloud Print.
+barcode labels between ZPL, EPL, IPL, TSPL, DPL, SBPL, CPCL, EZPL, TPCL, PDF, LabelZoom XML and
+JSON, and raster images, to read ESC/Label, Fingerprint, NiceLabel, BarTender, and DYMO files, and
+to print labels through LabelZoom Cloud Print.
 
 ## What the SDK handles
 
@@ -186,12 +186,13 @@ type SourceFormat = 'zpl' | 'epl' | 'ipl' | 'tspl' | 'dpl' | 'sbpl'
                   | 'jpeg' | 'jpg' | 'url';
 
 type TargetFormat = 'zpl' | 'epl' | 'ipl' | 'tspl' | 'dpl' | 'sbpl' | 'cpcl'
+                  | 'ezpl' | 'tpcl'
                   | 'xml' | 'json' | 'pdf' | 'png' | 'bmp' | 'gif'
                   | 'jpeg';
 ```
 
-- ESC/Label, Fingerprint, EZPL, TPCL, NiceLabel (`nlbl`, `lbl`), BarTender (`btw`), and DYMO are
-  source-only. Send NiceLabel and BarTender files as bytes, not text.
+- ESC/Label, Fingerprint, NiceLabel (`nlbl`, `lbl`), BarTender (`btw`), and DYMO are source-only.
+  Send NiceLabel and BarTender files as bytes, not text.
 - `jpg` and `url` are source-only too. `jpg` normalizes to `jpeg`, and `url` is a fetch
   instruction rather than a format. A target of `'url'` is a compile error:
 
@@ -202,12 +203,12 @@ type TargetFormat = 'zpl' | 'epl' | 'ipl' | 'tspl' | 'dpl' | 'sbpl' | 'cpcl'
 
 - `from: 'url'` (or `fromUrl`) has the server fetch the URL you supply and convert what it finds.
   Validate the URL first if it came from untrusted input.
-- `epl`, `ipl`, `tspl`, `dpl`, `sbpl`, and `cpcl` are targets as well as sources:
+- `epl`, `ipl`, `tspl`, `dpl`, `sbpl`, `cpcl`, `ezpl`, and `tpcl` are targets as well as sources:
   `{ from: 'pdf', to: 'epl' }` is a real conversion. Their output is `text/plain` with every label
-  concatenated, but EPL, IPL, TSPL, and SBPL can carry raw binary (EPL's `GW`, TSPL's `BITMAP`,
-  IPL's `STX`/`ETX`-framed bitmap columns, SBPL's inline graphics). Read `result.bytes` rather than
-  `result.text` whenever a label might carry graphics. CPCL writes graphics as hex, so its output is
-  plain text.
+  concatenated, but EPL, IPL, TSPL, SBPL, and EZPL can carry raw binary (EPL's `GW`, TSPL's
+  `BITMAP`, IPL's `STX`/`ETX`-framed bitmap columns, SBPL's inline graphics, EZPL's `Q` graphics).
+  Read `result.bytes` rather than `result.text` whenever a label might carry graphics. CPCL and TPCL
+  write graphics as hex, so their output is plain text.
 - PDF output holds every label, one per page. XML, JSON, and image targets return the first label
   only, or the one `withLabelIndex` selects.
 

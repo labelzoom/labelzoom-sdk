@@ -3,8 +3,8 @@
 # LabelZoom Go SDK
 
 The LabelZoom Go SDK converts barcode labels through the [LabelZoom API](https://api.labelzoom.com)
-and prints them with Cloud Print. It converts between ZPL, EPL, IPL, TSPL, DPL, SBPL, CPCL, PDF,
-LabelZoom XML and JSON, and raster images, and it reads ESC/Label, Fingerprint, EZPL, TPCL,
+and prints them with Cloud Print. It converts between ZPL, EPL, IPL, TSPL, DPL, SBPL, CPCL, EZPL,
+TPCL, PDF, LabelZoom XML and JSON, and raster images, and it reads ESC/Label, Fingerprint,
 NiceLabel, BarTender, and DYMO files.
 
 ## What the SDK handles
@@ -236,21 +236,21 @@ Sources:
 
 Targets:
 
-`TargetZPL` `TargetEPL` `TargetIPL` `TargetTSPL` `TargetDPL` `TargetSBPL` `TargetCPCL` `TargetXML`
-`TargetJSON` `TargetPDF` `TargetPNG` `TargetBMP` `TargetGIF` `TargetJPEG`
+`TargetZPL` `TargetEPL` `TargetIPL` `TargetTSPL` `TargetDPL` `TargetSBPL` `TargetCPCL` `TargetEZPL`
+`TargetTPCL` `TargetXML` `TargetJSON` `TargetPDF` `TargetPNG` `TargetBMP` `TargetGIF` `TargetJPEG`
 
 `labelzoom.SourceFormats()` and `labelzoom.TargetFormats()` list them.
 
-- ESC/Label, Fingerprint, EZPL, TPCL, NiceLabel (`SourceNLBL`, `SourceLBL`), BarTender
-  (`SourceBTW`), and DYMO are source-only. Send NiceLabel and BarTender files as bytes.
+- ESC/Label, Fingerprint, NiceLabel (`SourceNLBL`, `SourceLBL`), BarTender (`SourceBTW`), and
+  DYMO are source-only. Send NiceLabel and BarTender files as bytes.
 - `SourceFormat` and `TargetFormat` are distinct types, so `To: labelzoom.SourceJPG` doesn't
   compile. `SourceJPG` is sent as `jpeg`.
 - `SourceURL` has the server fetch a document and convert it. The body is the URL, as text. If the
   URL comes from untrusted input, validate it first: the server fetches it from LabelZoom's network.
 - The printer languages are sources and targets: `pdf` to `epl` and `zpl` to `tspl` are real
-  conversions. Their output is `text/plain`, but EPL (`GW`), TSPL (`BITMAP`), IPL, and SBPL can
-  inline raw binary graphics, so read `result.Bytes`, not `result.Text()`. CPCL writes graphics as
-  hex, so its output is plain text.
+  conversions. Their output is `text/plain`, but EPL (`GW`), TSPL (`BITMAP`), IPL, SBPL, and EZPL
+  (`Q`) can inline raw binary graphics, so read `result.Bytes`, not `result.Text()`. CPCL and TPCL
+  write graphics as hex, so their output is plain text.
 
 ## Options by stage
 

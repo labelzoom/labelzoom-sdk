@@ -57,7 +57,7 @@ const (
 	SourceURL SourceFormat = "url"
 )
 
-// The fourteen output formats.
+// The sixteen output formats.
 const (
 	TargetZPL TargetFormat = "zpl"
 	// TargetEPL output can inline raw binary (the GW command); read Result.Bytes rather
@@ -75,6 +75,11 @@ const (
 	TargetSBPL TargetFormat = "sbpl"
 	// TargetCPCL is Zebra CPCL. Graphics are written as hex, so the output is plain text.
 	TargetCPCL TargetFormat = "cpcl"
+	// TargetEZPL is GoDEX EZPL. Its Q graphics are raw binary; read Result.Bytes rather than
+	// Result.Text when a label might carry graphics.
+	TargetEZPL TargetFormat = "ezpl"
+	// TargetTPCL is Toshiba TEC TPCL. Graphics are written as hex, so the output is plain text.
+	TargetTPCL TargetFormat = "tpcl"
 	TargetXML  TargetFormat = "xml"
 	TargetJSON TargetFormat = "json"
 	TargetPDF  TargetFormat = "pdf"
@@ -99,7 +104,7 @@ func SourceFormats() []SourceFormat {
 func TargetFormats() []TargetFormat {
 	return []TargetFormat{
 		TargetZPL, TargetEPL, TargetIPL, TargetTSPL, TargetDPL, TargetSBPL, TargetCPCL,
-		TargetXML, TargetJSON, TargetPDF, TargetPNG, TargetBMP, TargetGIF,
+		TargetEZPL, TargetTPCL, TargetXML, TargetJSON, TargetPDF, TargetPNG, TargetBMP, TargetGIF,
 		TargetJPEG,
 	}
 }
