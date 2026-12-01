@@ -47,7 +47,7 @@ Maven:
 
 An API key is optional. Without one, the client uses the free tier: output is watermarked, one label
 converts per request (the first, or the one `withLabelIndex` selects), and multi-page, JSON-target,
-dialect, and image-to-image conversions are not available.
+dialect, and image-or-PDF-to-image-or-PDF conversions, such as PDF to PNG, are not available.
 
 ```java
 LabelZoomClient.builder().build();              // reads LABELZOOM_API_KEY
@@ -149,10 +149,11 @@ ConversionResult result = client.convert()
 
 ### Read the result
 
-`result.text()` decodes the response with its charset, and is meant for ZPL, XML, and JSON. For
-PDF, image, and printer-language output, use `result.bytes()` or `result.save(path)`. EPL, IPL, TSPL,
-DPL, and SBPL output can carry raw binary graphics (EPL's `GW`, TSPL's `BITMAP`, IPL's
-`STX`/`ETX`-framed bitmap columns, and SBPL's inline graphics), and decoding it as text corrupts them.
+`result.text()` decodes the response with its charset, and is meant for ZPL, DPL, CPCL, TPCL, XML,
+and JSON. For PDF, image, and printer-language output, use `result.bytes()` or `result.save(path)`.
+EPL, IPL, TSPL, SBPL, and EZPL output can carry raw binary graphics (EPL's `GW`, TSPL's `BITMAP`,
+IPL's `STX`/`ETX`-framed bitmap columns, SBPL's inline graphics, and EZPL's `Q` graphics), and
+decoding it as text corrupts them.
 `result.requestId()` returns the request ID to quote to LabelZoom support.
 
 ## Print a label
@@ -250,7 +251,7 @@ Set these after `from*` and before `to*`.
 | `withLabelSize(float, float)` | Every source | Sets the label width and height in inches, not dots. It replaces the size the source declares. |
 | `withLabelIndex(int)` | Every source | Converts only this label, counted from 0, on every plan. For an image or PDF, labels are counted after any split, page by page. |
 | `withData(Map...)`, `withData(List)` | Every source | Fills the label's variable fields. Each record produces one label. |
-| `withDpi(int)` | `fromZpl`, `fromEscLabel`, the other printer languages, and images | Sets the resolution the job or image was made for. The server default is 203. |
+| `withDpi(int)` | `fromZpl`, `fromEscLabel`, the other printer languages, and images | Sets the resolution the job or image was made for. The server default is 203, except ESC/Label (the resolution the job declares, else 600) and CPCL (the resolution the header declares). |
 | `withPage(int)` | `fromPdf` | Converts only this page, counted from 0. Omit it to convert every page. |
 | `withConversionMode(PdfConversionMode)` | `fromPdf` | `IMAGE` (the default) or `NATIVE`. |
 | `withSplit(s -> ...)` | `fromPdf`, `fromPng`, `fromBmp`, `fromGif`, `fromJpeg` | Cuts each page into a grid of labels, for a printer-language target in `IMAGE` mode. Fields: `rows`, `columns`, `labelSize`, `margins`, `gaps` (all in inches), and `skipBlank`. |

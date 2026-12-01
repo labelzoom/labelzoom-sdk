@@ -70,7 +70,8 @@ empty string; the client then ignores the environment variable. `client.authenti
 whether the client has a key.
 
 Without a key, the API serves the free tier: watermarked output, one label per request (the first,
-or the one `label_index:` selects), and no multi-page, JSON-target, or image-to-image conversion.
+or the one `label_index:` selects), and no multi-page, JSON-target, dialect, or image-or-PDF-to-image-or-PDF
+conversion, such as PDF to PNG.
 
 ### Read the result
 
