@@ -10,5 +10,5 @@ group :development, :test do
   gem "rspec_junit_formatter", "~> 0.6"
   gem "rubocop", "~> 1.81"
   gem "rubocop-rspec", "~> 3.7"
-  gem "webmock", "~> 3.25"
+  gem "webmock", "~> 4.2"
 end
