@@ -403,7 +403,7 @@ decoded string.
 
 - **G1** Constructing a client with no credential **must succeed**. The API has a working anonymous
   free tier (watermarked, first label only per request, no multi-page, no JSON target, no
-  dialect, no image-to-image). Requiring a token in the constructor is a bug.
+  dialect, no image or PDF to image or PDF). Requiring a token in the constructor is a bug.
 - **G2** `LABELZOOM_API_KEY` is the default credential source when none is passed. Explicitly
   passing null or empty **forces** anonymous mode and must not fall back to the environment.
 
@@ -492,7 +492,7 @@ opaque string and must not attempt to parse or validate it:
 | Shape | Notes |
 |---|---|
 | `lz_live_<64 hex>` | static API key, owner's real entitlement |
-| `lz_test_<64 hex>` | static API key, always watermarked and unbilled |
+| `lz_test_<64 hex>` | static API key; entitlement follows the account's plan, as for `lz_live_` |
 | JWT | OAuth or legacy license token |
 | *(absent)* | anonymous free tier |
 
@@ -502,7 +502,7 @@ opaque string and must not attempt to parse or validate it:
 
 | Fluent method | Stage | JSON path | Type | Server default | Notes |
 |---|---|---|---|---|---|
-| `withDpi` | source | `sourceDpi` | int | `203` | the resolution the job or image was made for (**C8**); printer-language and image sources |
+| `withDpi` | source | `sourceDpi` | int | `203`; ESC/Label and CPCL: the job's own | the resolution the job or image was made for (**C8**); printer-language and image sources |
 | `withDpi` | target | `targetDpi` | int | `sourceDpi`, else `203` | the resolution of the output (**C8**); every target but PDF |
 | `withRotation` | target | `rotation` | int | `0` | must be a multiple of 90 (**C6**) |
 | `withRaster` { scaling } | source | `scaling` | float | `100` | percent; image and PDF sources |

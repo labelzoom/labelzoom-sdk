@@ -13,7 +13,7 @@ Groovy scripts for converting images to ZPL and printing ZPL to Zebra printers i
 
 ## Requirements
 
-- Groovy 2.4+ or Java 8+
+- Groovy 3.0 or later, on Java 8 or later
 - No additional dependencies required
 
 ## Installation
