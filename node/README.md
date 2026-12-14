@@ -79,8 +79,8 @@ const result = await client.convert({
 ### Authenticate
 
 An API key is optional. Without one, you get the free tier: watermarked output, one label per
-request (the first, or the one `withLabelIndex` selects), and no multi-page, JSON-target, or
-image-to-image conversion.
+request (the first, or the one `withLabelIndex` selects), and no multi-page, JSON-target, dialect,
+or image-or-PDF-to-image-or-PDF conversion, such as PDF to PNG.
 
 ```ts
 const client = new LabelZoomClient({ apiKey: 'API_KEY' });
@@ -225,7 +225,7 @@ server default reaches you without an SDK upgrade. In the object form, each opti
 | `withLabelSize(width, height)` | `label: { width, height }` | Every source | The label size in inches, not dots. It replaces the size the source declares. Omit it to use that size, or to detect the size from the content when the source declares none. |
 | `withLabelIndex(index)` | `labelIndex` | Every source | The 0-based index of the one label to convert, on every plan. For an image or PDF, it counts labels after any split, page by page. |
 | `withData(...records)` | `data` | Every source | One label per record. A single record produces a single label. |
-| `withDpi(dpi)` | `sourceDpi` | Printer-language and image sources | The resolution the source was made for: how its dots or pixels map to inches. Server default 203. Not offered for PDF, LabelZoom XML and JSON, NiceLabel, BarTender, or DYMO sources. |
+| `withDpi(dpi)` | `sourceDpi` | Printer-language and image sources | The resolution the source was made for: how its dots or pixels map to inches. Server default 203, except ESC/Label (the resolution the job declares, else 600) and CPCL (the header's). Not offered for PDF, LabelZoom XML and JSON, NiceLabel, BarTender, or DYMO sources. |
 | `withPage(page)` | `pdf.pageNumber` | `fromPdf` | The 0-based page to convert. Omit it to convert every page. |
 | `withConversionMode(mode)` | `pdf.conversionMode` | `fromPdf` | `'IMAGE'` (default) or `'NATIVE'`. Splitting and layout need `IMAGE`. |
 | `withCommandsToIgnore(...commands)` | `zpl.commandsToIgnore` | `fromZpl`, `fromEscLabel` | ZPL commands to skip, such as `'^PQ'`. |

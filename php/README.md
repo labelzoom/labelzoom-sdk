@@ -73,10 +73,10 @@ static analysis. See [Options by stage](#options-by-stage).
 | `new LabelZoomClient(null)` or `new LabelZoomClient('')` | Anonymous; the environment variable isn't read |
 
 Without a key, requests use the free tier: watermarked output, one label per request (the first, or
-the one `withLabelIndex` selects), and no multi-page, JSON-target, dialect, or image-to-image
-conversion. Passing `null` or `''` forces anonymous mode, so a configuration value that resolves to
-empty can't pick up an unrelated key from the environment. `isAuthenticated()` reports whether the
-client resolved a key.
+the one `withLabelIndex` selects), and no multi-page, JSON-target, dialect, or
+image-or-PDF-to-image-or-PDF conversion, such as PDF to PNG. Passing `null` or `''` forces anonymous
+mode, so a configuration value that resolves to empty can't pick up an unrelated key from the
+environment. `isAuthenticated()` reports whether the client resolved a key.
 
 The client is stateless once constructed. Create one for the application and reuse it, not one per
 request.
@@ -91,11 +91,11 @@ request.
 ### Read the result
 
 `getBytes()` is the document exactly as the server sent it. PDF and image targets are binary, and
-every printer-language target can carry binary graphics, so write output as bytes.
+EPL, IPL, TSPL, SBPL, and EZPL output can carry binary graphics, so write output as bytes.
 
 ```php
 $result->getBytes();        // the document, exactly as sent
-$result->getText();         // decoded with the response charset; for ZPL, XML, and JSON
+$result->getText();         // decoded with the response charset; for ZPL, DPL, CPCL, TPCL, XML, and JSON
 $result->getContentType();
 $result->getRequestId();    // X-LZ-Request-Id; quote it to support
 $result->save('out.pdf');   // writes getBytes() to a file
@@ -266,7 +266,7 @@ Set these after `from*` and before `to*`.
 | `withLabelSize(float $widthInches, float $heightInches)` | every source | The label size in **inches**, not dots. Replaces the size the source declares. |
 | `withLabelIndex(int)` | every source | Converts only this label, **0-based**, on every plan. For an image or PDF, it counts labels after any split. |
 | `withData(array)` | every source | The records that fill the label's variable fields. Each record produces one label. |
-| `withDpi(int)` | `fromZpl`, `fromEscLabel`, the other printer-language sources, and image sources | The resolution the job or image was made for. The server default is 203. |
+| `withDpi(int)` | `fromZpl`, `fromEscLabel`, the other printer-language sources, and image sources | The resolution the job or image was made for. The server default is 203, except ESC/Label (the resolution the job declares, else 600) and CPCL (the header's). |
 | `withPage(int)` | `fromPdf` | The page to convert, **0-based**. Omit it to convert every page. |
 | `withConversionMode(PdfConversionMode)` | `fromPdf` | `Image`, the default, or `Native`. |
 | `withSplit(fn (SplitOptions $s) => …)` | `fromPdf`, `fromPng`, `fromBmp`, `fromGif`, `fromJpeg` | Cuts each page into a grid of labels, for a printer-language target in `Image` mode: `rows`, `columns`, `labelSize`, `margins`, `gaps` (all in **inches**), and `skipBlank`. |

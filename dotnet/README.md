@@ -71,8 +71,8 @@ asynchronous and takes an optional `CancellationToken`.
 
 The client reads the `LABELZOOM_API_KEY` environment variable when you don't pass a key. Without a
 key, it calls the API anonymously, on the free tier: watermarked output, one label per request (the
-first, or the one `WithLabelIndex` selects), and no multi-page, JSON-target, or image-to-image
-conversion.
+first, or the one `WithLabelIndex` selects), and no multi-page, JSON-target, dialect, or
+image-or-PDF-to-image-or-PDF conversion, such as PDF to PNG.
 
 ```csharp
 using var client = new LabelZoomClient("API_KEY");      // an lz_live_ or lz_test_ key, or a JWT
@@ -227,7 +227,8 @@ Targets: `Zpl` `Epl` `Ipl` `Tspl` `Dpl` `Sbpl` `Cpcl` `Ezpl` `Tpcl` `Xml` `Json`
 | ESC/Label | A dialect of ZPL, so `FromEscLabel` offers the ZPL source options. The job declares its own resolution with `^S(CLR,R` or `^MU`, and `WithDpi` overrides it. A job with `~DY` carries raw PNG bytes, so pass it as bytes. |
 | CPCL | Source and target. The job's header declares its resolution, and `WithDpi` overrides it. Output concatenates every label and writes graphics as hex, so it is plain text. |
 | TPCL | Source and target. Output concatenates every label and writes graphics as hex, so it is plain text. |
-| EPL, IPL, TSPL, DPL, SBPL, EZPL | Source and target. Output is `text/plain` with every label concatenated, but it can carry raw binary (EPL's `GW`, TSPL's `BITMAP`, IPL's `STX`/`ETX`-framed bitmap columns, SBPL's inline graphics, EZPL's `Q` graphics). Read `result.Bytes`, not `result.Text`, whenever a label might carry graphics. |
+| DPL | Source and target. Output concatenates every label and writes graphics as hex, so it is plain text. |
+| EPL, IPL, TSPL, SBPL, EZPL | Source and target. Output is `text/plain` with every label concatenated, but it can carry raw binary (EPL's `GW`, TSPL's `BITMAP`, IPL's `STX`/`ETX`-framed bitmap columns, SBPL's inline graphics, EZPL's `Q` graphics). Read `result.Bytes`, not `result.Text`, whenever a label might carry graphics. |
 | ZPL | Output concatenates every label. |
 | PDF | Output has one page per label. |
 | XML, PNG, BMP, GIF, JPEG | Output holds the first label only. |

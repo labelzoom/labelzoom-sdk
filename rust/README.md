@@ -112,7 +112,8 @@ let client = LabelZoomClient::builder()
 | `max_retries(n)` | Sets the retries after the first attempt. See [Retries](#retries). |
 
 Without a key, the API serves the free tier: watermarked output, one label per request (the first,
-or the one `label_index` selects), and no multi-page, JSON-target, or image-to-image conversion.
+or the one `label_index` selects), and no multi-page, JSON-target, dialect, or
+image-or-PDF-to-image-or-PDF conversion, such as PDF to PNG.
 `client.is_authenticated()` tells you whether the client resolved a key. `LabelZoomClient` is
 `Clone`, `Send`, and `Sync`, so you can build one and share it across threads.
 
@@ -206,9 +207,9 @@ Targets: `Zpl` `Epl` `Ipl` `Tspl` `Dpl` `Sbpl` `Cpcl` `Ezpl` `Tpcl` `Xml` `Json`
   binary sources support it.
 
 The printer languages are targets as well as sources, so `Pdf` to `Epl` and `Zpl` to `Tspl` are
-real conversions. Their output is `text/plain`, but every printer language can inline raw binary,
-such as EPL's `GW` and TSPL's `BITMAP`. Read `result.bytes` rather than `result.text()` whenever a
-label might carry graphics. CPCL and TPCL write graphics as hex, so their output is plain text.
+real conversions. Their output is `text/plain`, but EPL, TSPL, IPL, SBPL, and EZPL can inline raw
+binary, such as EPL's `GW` and TSPL's `BITMAP`. Read `result.bytes` rather than `result.text()`
+whenever a label might carry graphics. CPCL and TPCL write graphics as hex, so their output is plain text.
 
 `result.text()` decodes with the response's charset, which isn't always UTF-8. `result.save(path)`
 writes the bytes.
@@ -222,7 +223,7 @@ Source options change how the document is read:
 
 | Method | Applies to | What it does |
 | --- | --- | --- |
-| `source_dpi(n)` | Printer-language and image sources | Sets the resolution the source was made for: how its dots or pixels map to inches. Server default 203. A PDF, design-file, XML, or JSON source returns `400`. |
+| `source_dpi(n)` | Printer-language and image sources | Sets the resolution the source was made for: how its dots or pixels map to inches. Server default 203, except ESC/Label (the resolution the job declares, else 600) and CPCL (the resolution the header declares). A PDF, design-file, XML, or JSON source returns `400`. |
 | `label_size(width, height)` | Every source | Sets the media size in inches, not dots. Leave it unset to have the server detect the size. To set one side only, set the `label` field to a `LabelSize` with the other side `None`. |
 | `label_index(n)` | Every source | Converts only this label, on every plan. 0-based. For an image or PDF it counts the labels after `split`, page by page. |
 | `with_data(records)` | Every source | Sets the variable-field values, one record per output label. |

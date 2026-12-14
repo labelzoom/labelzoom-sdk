@@ -164,12 +164,15 @@ Skips live in `conformance/skips/<lang>.json` and **require a non-empty `reason`
 }
 ```
 
-The legitimate skips today are of two kinds:
+The legitimate skips today are of three kinds:
 
 - **`print/validation-base64-text-not-printable` in Go, Python and Rust.** Their print call takes no
   base64-text input, so the call the case describes can't be written. Don't add a base64 input to
   print just to reject it. The languages whose print reaches a base64 builder or flag (C#, Java,
   TypeScript, PHP, Ruby) run the case.
+- **`validation/data-element-not-an-object` in Java.** Its `withData` accepts only `Map<String, ?>`,
+  so a non-object element can't be written, and the compiler enforces what the case checks at run
+  time.
 - **`typecheck/*` in Python and Ruby.**
 
 **PHP does not skip

@@ -77,9 +77,9 @@ the response charset, defaulting to UTF-8.
 
 `client.is_authenticated` reports whether the client has a credential. A key the server doesn't
 recognize doesn't fail: the request converts anonymously. Anonymous requests get watermarked
-output, one label per request, and no multi-page, JSON-target, or
-image-to-image conversion. To convert a label other than the first on the free tier, set
-`label_index`.
+output, one label per request, and no multi-page, JSON-target, dialect, or
+image-or-PDF-to-image-or-PDF conversion, such as PDF to PNG. To convert a label other than the
+first on the free tier, set `label_index`.
 
 ### Fill variable fields
 
@@ -223,7 +223,7 @@ These change how the source document is read. `print` takes all of them.
 
 | Keyword argument | `params` key | Sources | What it does |
 |---|---|---|---|
-| `source_dpi` | `sourceDpi` | Printer languages and images | The resolution the job or image was made for. Default `203`. PDF, NiceLabel, BarTender, DYMO, and LabelZoom XML and JSON sources return `400`. |
+| `source_dpi` | `sourceDpi` | Printer languages and images | The resolution the job or image was made for. Default `203`, except ESC/Label (the resolution the job declares, else 600) and CPCL (the resolution the header declares). PDF, NiceLabel, BarTender, DYMO, and LabelZoom XML and JSON sources return `400`. |
 | `label_width`, `label_height` | `label.width`, `label.height` | All | The label size, in inches, not dots. Replaces the size the code declares; omit both to use the declared or detected size. |
 | `label_index` | `labelIndex` | All | Converts only this label, 0-based, on every plan. Out of range returns `404`. |
 | `data` | `data` | All | Merge data. Each record produces one label. |

@@ -80,7 +80,7 @@ Templates published from LabelZoom Studio or the web designer print the same way
 | Bytes for binary output, and text decoded with the response's charset | Corrupt a PNG, a PDF, or a printer job with embedded graphics by reading it as a string |
 | Validation of options before the request is sent | Spend a round trip to learn that a rotation must be a multiple of 90 |
 | Only the options you set, sent in one `params` object | Override the server's own defaults with an SDK's guesses |
-| A client that works with no API key | Sign up before you can try it. Output has a watermark until you add a key. |
+| A client that works with no API key | Sign up before you can try it. Output has a watermark until you use a key on a paid plan. |
 
 Without an API key you get the free tier: output has a watermark, and one label converts per
 request. See [Rate limits and plans](https://docs.labelzoom.com/reference/rate-limits-and-plans/)
