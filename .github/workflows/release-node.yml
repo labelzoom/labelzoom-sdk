@@ -58,7 +58,7 @@ jobs:
           # package that is then signed with provenance and trusted by every consumer.
           # zizmor flags this as cache-poisoning; the finding is correct.
 
-      # Trusted publishing needs npm >= 11.5.1. Node 24 LTS bundles 11.17.x, so nothing
+      # Trusted publishing needs npm >= 11.5.1. Node 26 LTS bundles 11.21.x, so nothing
       # needs installing -- which matters here: `npm install -g npm@latest` is an
       # unpinned network dependency inside the job that publishes signed artifacts, and
       # it is what broke this workflow once already (npm@latest moved to 12.x, whose
