@@ -56,7 +56,7 @@ dependencies {
 //     keeps a minified build from failing on the missing classes.
 //   - java.lang.Record: the Android build tools desugar records at every API level.
 dependencies {
-    signature 'com.toasttab.android:gummy-bears-api-26:0.16.0@signature'
+    signature 'com.toasttab.android:gummy-bears-api-26:0.17.0@signature'
 }
 
 animalsniffer {
